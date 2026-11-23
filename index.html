@@ -23,12 +23,19 @@
 <meta name="twitter:title" content="Hospitality Landing Page Generator — AI-Powered">
 <meta name="twitter:description" content="Generate a professional landing page brief or ready-to-use HTML page for any hotel, villa or resort in minutes.">
 <meta name="twitter:image" content="https://hospitality-generator.vercel.app/og-image.png">
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js" onload="initPaddle()"></script>
 <script>
   function initPaddle() {
-    Paddle.Initialize({ token: 'live_3506df6f6808f630825c1d97468' });
+    if (window.__hgPaddleReady || typeof Paddle === 'undefined') return;
+    window.__hgPaddleReady = true;
+    Paddle.Initialize({
+      token: 'live_3506df6f6808f630825c1d97468',
+      eventCallback: function (ev) {
+        if (ev && ev.name === 'checkout.completed' && ev.data && ev.data.transaction_id && window.hgOnPaid) window.hgOnPaid(ev.data.transaction_id);
+      }
+    });
   }
 </script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" onload="initPaddle()"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -360,7 +367,7 @@ select option { background: var(--surface); color: var(--text); }
 .paywall-bg-glow { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 400px; height: 250px; background: radial-gradient(ellipse, rgba(201,169,110,0.05) 0%, transparent 65%); }
 .paywall h2 { color: var(--accent); font-size: 1.5rem; margin-bottom: 10px; }
 .paywall > p { color: var(--muted); font-family: var(--ui); font-size: 0.9rem; margin-bottom: 36px; line-height: 1.6; max-width: 420px; margin-left: auto; margin-right: auto; }
-.paywall-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 32px; text-align: left; }
+.paywall-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); max-width: 560px; margin-left: auto; margin-right: auto; gap: 14px; margin-bottom: 32px; text-align: left; }
 .plan { background: var(--bg); border: 1px solid var(--border2); border-radius: var(--radius); padding: 22px; transition: border-color 0.2s; }
 .plan.featured { border-color: var(--accent); background: rgba(201,169,110,0.03); }
 .plan-name { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-family: var(--ui); margin-bottom: 10px; }
@@ -375,7 +382,11 @@ select option { background: var(--surface); color: var(--text); }
 .btn-upgrade.secondary { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
 .btn-upgrade.secondary:hover { background: var(--gold); color: var(--on-gold); }
 .license-row { margin-top: 24px; display: flex; gap: 10px; align-items: center; justify-content: center; }
-.license-row input { max-width: 300px; font-family: monospace; font-size: 0.85rem; }
+.license-row input { max-width: 320px; font-family: var(--ui); font-size: 0.85rem; }
+@media (max-width: 560px) { .license-row { flex-direction: column; align-items: stretch; } .license-row input { max-width: none; width: 100%; } }
+.restore-label { text-align: center; margin: 28px 0 0; font-family: var(--ui); font-size: 0.85rem; color: var(--muted); }
+.restore-label + .license-row { margin-top: 12px; }
+.restore-msg { text-align: center; margin-top: 12px; min-height: 1.2em; font-family: var(--ui); font-size: 0.82rem; color: var(--muted); }
 .btn-activate { padding: 11px 20px; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: var(--radius-sm); cursor: pointer; font-family: var(--ui); font-size: 0.85rem; white-space: nowrap; transition: all 0.15s; }
 .btn-activate:hover { background: var(--gold); color: var(--on-gold); }
 
@@ -623,7 +634,7 @@ html.embed .legal-foot { display: none; }
   <h1>Hospitality <span>Landing Page</span> Generator</h1>
   <p>Generate a professional brief or a ready-to-use HTML landing page for any hotel, villa or resort in minutes</p>
   <div class="header-stats">
-    <div class="header-stat"><strong>2 min</strong>avg time</div>
+    <div class="header-stat"><strong>~1 min</strong>avg time</div>
     <div class="header-stat"><strong>6</strong>languages</div>
     <div class="header-stat"><strong>AI</strong>powered</div>
   </div>
@@ -821,30 +832,20 @@ html.embed .legal-foot { display: none; }
           <li>Brief + HTML page</li>
           <li>PDF export</li>
           <li>All languages</li>
-          <li>Saved history</li>
-        </ul>
-      </div>
-      <div class="plan">
-        <div class="plan-name">Agency</div>
-        <div class="plan-price">$99 <span>/mo</span></div>
-        <ul class="plan-features">
-          <li>Unlimited + 5 properties</li>
-          <li>White-label</li>
-          <li>Brief + HTML page</li>
-          <li>Priority support</li>
         </ul>
       </div>
     </div>
     <div class="plans-cta">
       <button onclick="openCheckout('pri_01m7kxr0g1d4akp00xtpbfrq2z')" class="btn-upgrade secondary">Starter $19/mo</button>
       <button onclick="openCheckout('pri_01m7kxw9p15jxevpa58h1xs1fc')" class="btn-upgrade">Pro $49/mo ✦</button>
-      <button onclick="openCheckout('pri_01m7kxz0m9tmc8dyv8x97kgwrw')" class="btn-upgrade secondary">Agency $99/mo</button>
     </div>
     <p class="checkout-note">Monthly subscription, cancel anytime. 14-day money-back guarantee. By subscribing you agree to our <a href="https://fortune-thailand.com/ai-generator-terms/" target="_blank" rel="noopener">Terms</a> and <a href="https://fortune-thailand.com/ai-generator-refund-policy/" target="_blank" rel="noopener">Refund Policy</a>. Payments are processed by Paddle.com, our Merchant of Record.</p>
+    <p class="restore-label">Already subscribed on another device?</p>
     <div class="license-row">
-      <input type="text" id="licenseKey" placeholder="Have a license key? Enter it here…" />
-      <button class="btn-activate" onclick="activateLicense()">Activate</button>
+      <input type="email" id="restoreEmail" placeholder="Your purchase email" aria-label="Your purchase email" autocomplete="email" />
+      <button class="btn-activate" id="restoreBtn" onclick="restoreAccess()">Restore access</button>
     </div>
+    <p class="restore-msg" id="restoreMsg" role="status"></p>
   </div>
 
   <!-- RESULT: BRIEF -->
@@ -909,7 +910,7 @@ html.embed .legal-foot { display: none; }
           </ul>
         </div>
         <div class="promo-cta">
-          <a href="https://fortune-thailand.com/" target="_blank" rel="noopener noreferrer" class="btn-promo">Get a Custom Website →</a>
+          <a href="https://fortune-thailand.com/hotel-website-design-phuket/?utm_source=hospitality-generator&amp;utm_medium=app&amp;utm_campaign=result-cta" target="_blank" rel="noopener" class="btn-promo">Get a Custom Website →</a>
           <p class="promo-note">Fortune International Thailand<br>Web development agency · Phuket</p>
         </div>
       </div>
@@ -970,7 +971,7 @@ html.embed .legal-foot { display: none; }
           </ul>
         </div>
         <div class="promo-cta">
-          <a href="https://fortune-thailand.com/" target="_blank" rel="noopener noreferrer" class="btn-promo">Get a Custom Website →</a>
+          <a href="https://fortune-thailand.com/hotel-website-design-phuket/?utm_source=hospitality-generator&amp;utm_medium=app&amp;utm_campaign=result-cta" target="_blank" rel="noopener" class="btn-promo">Get a Custom Website →</a>
           <p class="promo-note">Fortune International Thailand<br>Web development agency · Phuket</p>
         </div>
       </div>
@@ -994,8 +995,10 @@ html.embed .legal-foot { display: none; }
 <script>
   const FREE_LIMIT = 3;
   const LS_COUNT = 'hlpg_count';
-  const LS_PRO = 'hlpg_pro';
-  const VALID_KEYS = ['PRO-DEMO-2024', 'STARTER-TEST-01', 'AGENCY-PREVIEW'];
+  const LS_PLAN = 'hlpg_plan';
+  const LS_MONTH = 'hlpg_month';
+  const STARTER_LIMIT = 30;
+  try { localStorage.removeItem('hlpg_pro'); } catch (e) {}
   let currentMode = 'brief';
   let generatedHTML = '';
 
@@ -1005,6 +1008,7 @@ html.embed .legal-foot { display: none; }
       return;
     }
     try {
+      if (typeof Paddle !== 'undefined') initPaddle();
       if (typeof Paddle === 'undefined' || !Paddle.Checkout) {
         showPaddleFallback();
         return;
@@ -1037,19 +1041,87 @@ html.embed .legal-foot { display: none; }
   }
 
   function getCount() { return parseInt(localStorage.getItem(LS_COUNT) || '0'); }
-  function isPro() { return localStorage.getItem(LS_PRO) === '1'; }
-  function incrementCount() { localStorage.setItem(LS_COUNT, getCount() + 1); }
+  function getPlan() {
+    try { const p = JSON.parse(localStorage.getItem(LS_PLAN) || 'null'); return p && p.plan ? p : null; } catch (e) { return null; }
+  }
+  function savePlan(plan, subscriptionId) {
+    localStorage.setItem(LS_PLAN, JSON.stringify({ plan: plan, sub: subscriptionId || null, checkedAt: Date.now() }));
+  }
+  function monthKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
+  function getMonthCount() {
+    try { const m = JSON.parse(localStorage.getItem(LS_MONTH) || 'null'); return m && m.m === monthKey() ? m.n : 0; } catch (e) { return 0; }
+  }
+  function isPro() { const p = getPlan(); return !!p && (p.plan === 'pro' || p.plan === 'agency'); }
+  function canGenerate() {
+    const p = getPlan();
+    if (p && (p.plan === 'pro' || p.plan === 'agency')) return true;
+    if (p && p.plan === 'starter') return getMonthCount() < STARTER_LIMIT;
+    return getCount() < FREE_LIMIT;
+  }
+  function incrementCount() {
+    localStorage.setItem(LS_COUNT, getCount() + 1);
+    localStorage.setItem(LS_MONTH, JSON.stringify({ m: monthKey(), n: getMonthCount() + 1 }));
+  }
+  async function hgApi(path, body) {
+    const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+    return j;
+  }
+  function unlock(plan, subscriptionId) {
+    savePlan(plan, subscriptionId);
+    document.getElementById('paywall').style.display = 'none';
+    updateUsageBar();
+  }
+  window.hgOnPaid = async function (transactionId) {
+    for (let i = 0; i < 6; i++) {
+      try {
+        const j = await hgApi('verify', { transactionId: transactionId });
+        unlock(j.plan, j.subscriptionId);
+        return;
+      } catch (e) {
+        await new Promise(r => setTimeout(r, 2500));
+      }
+    }
+    showError('Your payment went through, but we could not unlock your plan automatically. Use "Restore access" with your purchase email, or contact us.');
+  };
+  async function restoreAccess() {
+    const inp = document.getElementById('restoreEmail');
+    const msg = document.getElementById('restoreMsg');
+    const btn = document.getElementById('restoreBtn');
+    const email = inp.value.trim();
+    if (!email) { inp.focus(); return; }
+    btn.disabled = true; msg.textContent = 'Checking your subscription…';
+    try {
+      const j = await hgApi('restore', { email: email });
+      if (j.active && j.plan) { unlock(j.plan, j.subscriptionId); msg.textContent = 'Access restored. Welcome back!'; }
+      else msg.textContent = 'We could not find an active subscription for this email.';
+    } catch (e) { msg.textContent = e.message; }
+    btn.disabled = false;
+  }
+  async function refreshPlan() {
+    const p = getPlan();
+    if (!p || !p.sub || Date.now() - (p.checkedAt || 0) < 86400000) return;
+    try {
+      const j = await hgApi('status', { subscriptionId: p.sub });
+      if (j.active && j.plan) savePlan(j.plan, p.sub);
+      else { localStorage.removeItem(LS_PLAN); location.reload(); return; }
+      updateUsageBar();
+    } catch (e) {}
+  }
 
   function updateUsageBar() {
-    const count = getCount(), pro = isPro();
+    const count = getCount(), plan = getPlan();
     const bar = document.getElementById('usageBar');
     const dots = document.getElementById('usageDots');
     const text = document.getElementById('usageText');
-    dots.innerHTML = '';
-    if (pro) {
-      bar.innerHTML = '<span class="pro-badge">PRO</span><span style="color:var(--muted);font-family:sans-serif;font-size:0.78rem;margin-left:10px;">Unlimited generations · PDF export enabled</span>';
+    if (plan) {
+      const name = plan.plan.charAt(0).toUpperCase() + plan.plan.slice(1);
+      const info = plan.plan === 'starter' ? Math.max(0, STARTER_LIMIT - getMonthCount()) + ' of ' + STARTER_LIMIT + ' generations left this month · PDF export enabled' : 'Unlimited generations · PDF export enabled';
+      bar.innerHTML = '<span class="pro-badge">' + name.toUpperCase() + '</span><span style="color:var(--muted);font-family:var(--ui);font-size:0.78rem;margin-left:10px;">' + info + '</span>';
       return;
     }
+    dots.innerHTML = '';
     for (let i = 0; i < FREE_LIMIT; i++) {
       const d = document.createElement('div');
       d.className = 'dot' + (i < count ? ' used' : '');
@@ -1067,18 +1139,6 @@ html.embed .legal-foot { display: none; }
     btn.textContent = mode === 'brief' ? '✦ Generate Landing Page Brief' : '✦ Generate HTML Landing Page';
   }
 
-  function activateLicense() {
-    const key = document.getElementById('licenseKey').value.trim().toUpperCase();
-    if (!key) return;
-    if (VALID_KEYS.includes(key) || key.startsWith('LS-')) {
-      localStorage.setItem(LS_PRO, '1');
-      document.getElementById('paywall').style.display = 'none';
-      updateUsageBar();
-      alert('License activated! Welcome to Pro.');
-    } else {
-      alert('Invalid license key. Please check and try again.');
-    }
-  }
 
   document.querySelectorAll('.chips').forEach(group => {
     group.querySelectorAll('.chip').forEach(chip => {
@@ -2343,7 +2403,7 @@ RULES
 
   async function generate() {
     hideError();
-    if (!isPro() && getCount() >= FREE_LIMIT) {
+    if (!canGenerate()) {
       document.getElementById('paywall').style.display = 'block';
       document.getElementById('paywall').scrollIntoView({ behavior: 'smooth' });
       return;
@@ -2581,6 +2641,7 @@ RULES
   }
 
   updateUsageBar();
+  refreshPlan();
 </script>
 </body>
 </html>
