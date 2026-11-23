@@ -1,51 +1,53 @@
 # Hospitality Landing Page Generator
 
-AI-powered landing page brief generator for boutique hotels, villas & resorts.
+AI-powered landing page brief and HTML page generator for boutique hotels, villas & resorts.
 
 ## What it does
 
-Fill in a short form about your property and get a complete landing page brief in under 10 minutes:
+Fill in a short form about your property and get, in about a minute:
 
-- **Page structure** — 7–9 sections with layout hints
-- **Copywriting** — headlines, body copy, and CTAs for each section
-- **SEO block** — title, meta description, H1, keywords, schema type
-- **Image recommendations** — specific photo direction for each section
+- **Landing page brief**: page structure, headlines, body copy and CTAs for each section, SEO block (title, meta description, H1, keywords, schema type) and photo direction
+- **HTML landing page**: a complete single-file page in one of 17 design styles, in 6 languages
 
-## Live demo
+## Live app
 
-[hospitality-generator.vercel.app](https://hospitality-generator.vercel.app/)
+[hospitality-generator.vercel.app](https://hospitality-generator.vercel.app)
 
-## Setup
+## How to use
 
-1. Clone or download this repository
-2. Open `index.html` in any browser — no build step required
-3. Enter your [OpenAI API key](https://platform.openai.com/api-keys) in the form
-4. Fill in your property details and click **Generate**
+1. Open the app
+2. Enter your [OpenAI API key](https://platform.openai.com/api-keys). It stays in your browser and is sent directly to OpenAI, never to our server
+3. Fill in your property details and click **Generate**
 
-The API key stays in your browser only and is never stored or shared.
+## Plans
 
-## Pricing tiers
+| Plan    | Price  | Generations |
+|---------|--------|-------------|
+| Free    | $0     | 3 total     |
+| Starter | $19/mo | 30 / month  |
+| Pro     | $49/mo | Unlimited   |
 
-| Plan | Price | Generations |
-|---|---|---|
-| Free | $0 | 3 total |
-| Starter | $19/mo | 30/month |
-| Pro | $49/mo | Unlimited + PDF export |
-| Agency | $99/mo | Unlimited + white-label |
+All paid plans include the brief, the HTML page, PDF export and all languages.
 
-Payments via [Lemon Squeezy](https://lemonsqueezy.com).
+Payments are processed by [Paddle.com](https://www.paddle.com), our Merchant of Record.
+
+- [Terms of Service](https://fortune-thailand.com/ai-generator-terms/)
+- [Refund Policy](https://fortune-thailand.com/ai-generator-refund-policy/)
+- [Privacy Policy](https://fortune-thailand.com/ai-generator-privacy-policy/)
 
 ## Tech stack
 
-- Vanilla HTML / CSS / JavaScript — zero dependencies
-- OpenAI API (GPT-4o-mini)
-- localStorage for usage tracking and license key activation
-- Deployed on Vercel
+- Vanilla HTML / CSS / JavaScript
+- OpenAI API (GPT-4o mini), called from the browser with the user's own key
+- Paddle Billing for subscriptions
+- Vercel static hosting + serverless functions in `/api` that confirm payments with the Paddle API
 
 ## Deployment
 
-Push `index.html` to any static host. Vercel, Netlify, and GitHub Pages all work out of the box.
+Deployed on Vercel. The serverless functions need one environment variable:
+
+- `PADDLE_API_KEY`: a Paddle server-side API key with read access to transactions, subscriptions and customers (set in Vercel → Settings → Environment Variables, never in code)
 
 ## License
 
-MIT
+MIT · © 2026 Fortune International Thailand Co., Ltd.
