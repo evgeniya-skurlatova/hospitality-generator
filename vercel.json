@@ -5,6 +5,7 @@
     { "src": "terms.html", "use": "@vercel/static" },
     { "src": "privacy.html", "use": "@vercel/static" },
     { "src": "refund.html", "use": "@vercel/static" },
+    { "src": "pricing.html", "use": "@vercel/static" },
     { "src": "api/verify.js", "use": "@vercel/node" },
     { "src": "api/status.js", "use": "@vercel/node" },
     { "src": "api/restore.js", "use": "@vercel/node" }
@@ -14,6 +15,7 @@
     { "src": "/terms", "dest": "/terms.html" },
     { "src": "/privacy", "dest": "/privacy.html" },
     { "src": "/refund", "dest": "/refund.html" },
+    { "src": "/pricing", "dest": "/pricing.html" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
