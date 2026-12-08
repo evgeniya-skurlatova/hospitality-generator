@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Policy — Hospitality Landing Page Generator</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hospitality-generator.vercel.app/refund">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b0b0d%22/%3E%3Crect%20x%3D%220.5%22%20y%3D%220.5%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%226.5%22%20fill%3D%22none%22%20stroke%3D%22%23d8bd86%22%20stroke-opacity%3D%220.35%22/%3E%3Cpath%20d%3D%22M16%207%20L27%2016%20L27%2027%20L20%2027%20L20%2020%20L12%2020%20L12%2027%20L5%2027%20L5%2016%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23d8bd86%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1d30;
+  --surface: #16273d;
+  --border: #2b4058;
+  --accent: #d2b27a;
+  --gold: #c9a96e;
+  --text: #f4efe7;
+  --muted: #b9c2cf;
+  --muted2: #9aa6b6;
+  --radius: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 17px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  z-index: 100;
+}
+header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+header a:hover { opacity: 1; }
+header a svg { flex-shrink: 0; }
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 32px 100px;
+}
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.meta {
+  font-size: 0.85rem;
+  color: var(--muted2);
+  margin-bottom: 48px;
+}
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 36px 0 12px;
+  letter-spacing: 0.01em;
+}
+p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+ul {
+  margin: 0 0 14px 20px;
+  padding: 0;
+}
+ul li {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+a.link { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,169,110,0.35); }
+a.link:hover { border-bottom-color: var(--gold); }
+.highlight {
+  background: #16273d;
+  border: 1px solid #2b4058;
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 32px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted2);
+}
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .sep { margin: 0 10px; opacity: 0.4; }
+</style>
+</head>
+<body>
+<header>
+  <a href="/">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="7" fill="#0b0b0d"/>
+      <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#d8bd86" stroke-opacity="0.35"/>
+      <path d="M16 7 L27 16 L27 27 L20 27 L20 20 L12 20 L12 27 L5 27 L5 16 Z" fill="none" stroke="#d8bd86" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    Hospitality Generator
+  </a>
+</header>
+<main>
+  <div class="label">Legal</div>
+  <h1>Refund Policy</h1>
+  <p class="meta">Effective date: December 8, 2026 &nbsp;·&nbsp; Fortune International Thailand Co., Ltd.</p>
+
+  <div class="highlight">
+    Payments are processed by <strong>Paddle.com</strong>, our Merchant of Record. Paddle handles refunds on our behalf in accordance with their policies and applicable consumer protection law.
+  </div>
+
+  <h2>14-Day Refund Window</h2>
+  <p>If you are not satisfied with your purchase, you may request a full refund within <strong>14 days</strong> of the original transaction date, provided you have used fewer than 3 generations on a paid plan.</p>
+  <p>To request a refund, contact us at <a href="mailto:gina@fortune-thailand.com" class="link">gina@fortune-thailand.com</a> with your order ID or the email address used at checkout. We will process the refund through Paddle within 3–5 business days.</p>
+
+  <h2>Non-Refundable Situations</h2>
+  <ul>
+    <li>Refund requests made more than 14 days after the purchase date;</li>
+    <li>Plans where 3 or more generations have been used;</li>
+    <li>Fees charged by Paddle for currency conversion or taxes, which are non-refundable per Paddle's policy.</li>
+  </ul>
+
+  <h2>Subscriptions</h2>
+  <p>If the Service offers a subscription plan, you may cancel at any time from your account dashboard. Cancellation stops future billing. The current billing period is not refunded unless the cancellation falls within the 14-day window and usage criteria above are met.</p>
+
+  <h2>Service Issues</h2>
+  <p>If you experience a technical issue that prevents you from using the Service and we are unable to resolve it within 5 business days, you are entitled to a full refund regardless of usage or time elapsed. Please contact us promptly with a description of the issue.</p>
+
+  <h2>How to Request a Refund</h2>
+  <p>Email <a href="mailto:gina@fortune-thailand.com" class="link">gina@fortune-thailand.com</a> with:</p>
+  <ul>
+    <li>Your name;</li>
+    <li>Order ID or transaction reference from Paddle;</li>
+    <li>Reason for the refund request.</li>
+  </ul>
+  <p>We aim to respond within 1–2 business days.</p>
+</main>
+<footer>
+  <p>© 2026 Fortune International Thailand Co., Ltd. &nbsp;·&nbsp; Phuket, Thailand</p>
+  <p style="margin-top:10px;">
+    <a href="/">Home</a>
+    <span class="sep">·</span>
+    <a href="/terms">Terms</a>
+    <span class="sep">·</span>
+    <a href="/refund">Refund Policy</a>
+    <span class="sep">·</span>
+    <a href="/privacy">Privacy Policy</a>
+  </p>
+</footer>
+</body>
+</html>

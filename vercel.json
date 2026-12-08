@@ -2,12 +2,18 @@
   "version": 2,
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
+    { "src": "terms.html", "use": "@vercel/static" },
+    { "src": "privacy.html", "use": "@vercel/static" },
+    { "src": "refund.html", "use": "@vercel/static" },
     { "src": "api/verify.js", "use": "@vercel/node" },
     { "src": "api/status.js", "use": "@vercel/node" },
     { "src": "api/restore.js", "use": "@vercel/node" }
   ],
   "routes": [
     { "src": "/api/(verify|status|restore)", "dest": "/api/$1.js" },
+    { "src": "/terms", "dest": "/terms.html" },
+    { "src": "/privacy", "dest": "/privacy.html" },
+    { "src": "/refund", "dest": "/refund.html" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
