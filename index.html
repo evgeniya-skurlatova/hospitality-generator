@@ -23,19 +23,7 @@
 <meta name="twitter:title" content="Hospitality Landing Page Generator — AI-Powered">
 <meta name="twitter:description" content="Generate a professional landing page brief or ready-to-use HTML page for any hotel, villa or resort in minutes.">
 <meta name="twitter:image" content="https://hospitality-generator.vercel.app/og-image.png">
-<script>
-  function initPaddle() {
-    if (window.__hgPaddleReady || typeof Paddle === 'undefined') return;
-    window.__hgPaddleReady = true;
-    Paddle.Initialize({
-      token: 'live_3506df6f6808f630825c1d97468',
-      eventCallback: function (ev) {
-        if (ev && ev.name === 'checkout.completed' && ev.data && ev.data.transaction_id && window.hgOnPaid) window.hgOnPaid(ev.data.transaction_id);
-      }
-    });
-  }
-</script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js" onload="initPaddle()"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -836,10 +824,10 @@ html.embed .legal-foot { display: none; }
       </div>
     </div>
     <div class="plans-cta">
-      <button onclick="openCheckout('pri_01m7kxr0g1d4akp00xtpbfrq2z')" class="btn-upgrade secondary">Starter $19/mo</button>
-      <button onclick="openCheckout('pri_01m7kxw9p15jxevpa58h1xs1fc')" class="btn-upgrade">Pro $49/mo ✦</button>
+      <button onclick="openCheckout('starter')" class="btn-upgrade secondary">Starter $19/mo</button>
+      <button onclick="openCheckout('pro')" class="btn-upgrade">Pro $49/mo ✦</button>
     </div>
-    <p class="checkout-note">Monthly subscription, cancel anytime. 14-day money-back guarantee. By subscribing you agree to our <a href="https://fortune-thailand.com/ai-generator-terms/" target="_blank" rel="noopener">Terms</a> and <a href="https://fortune-thailand.com/ai-generator-refund-policy/" target="_blank" rel="noopener">Refund Policy</a>. Payments are processed by Paddle.com, our Merchant of Record.</p>
+    <p class="checkout-note">Monthly subscription, cancel anytime. 14-day money-back guarantee. By subscribing you agree to our <a href="https://fortune-thailand.com/ai-generator-terms/" target="_blank" rel="noopener">Terms</a> and <a href="https://fortune-thailand.com/ai-generator-refund-policy/" target="_blank" rel="noopener">Refund Policy</a>. Payments are processed securely by Stripe.</p>
     <p class="restore-label">Already subscribed on another device?</p>
     <div class="license-row">
       <input type="email" id="restoreEmail" placeholder="Your purchase email" aria-label="Your purchase email" autocomplete="email" />
@@ -989,7 +977,7 @@ html.embed .legal-foot { display: none; }
       <a href="https://fortune-thailand.com/ai-generator-privacy-policy/" target="_blank" rel="noopener">Privacy</a>
     </nav>
   </div>
-  <p class="legal-foot-mor">Payments are processed by Paddle.com, our Merchant of Record, which handles billing, taxes and refunds.</p>
+  <p class="legal-foot-mor">Payments are processed securely by Stripe.</p>
 </footer>
 
 <script>
@@ -1002,40 +990,35 @@ html.embed .legal-foot { display: none; }
   let currentMode = 'brief';
   let generatedHTML = '';
 
-  function openCheckout(priceId) {
+  const PAY_LINKS = {
+    starter: 'https://buy.stripe.com/28EdR9ckJd8OaeKc8pfYY00',
+    pro: 'https://buy.stripe.com/fZubJ1bgF1q69aG6O5fYY01'
+  };
+  const LEGACY_PLANS = { pri_01m7kxr0g1d4akp00xtpbfrq2z: 'starter', pri_01m7kxw9p15jxevpa58h1xs1fc: 'pro' };
+
+  function openCheckout(planKey) {
+    const plan = LEGACY_PLANS[planKey] || planKey;
+    const link = PAY_LINKS[plan];
+    if (!link) { showPayFallback(); return; }
     if (window.HG_EMBED) {
-      window.open('https://hospitality-generator.vercel.app/?checkout=' + encodeURIComponent(priceId) + '&utm_source=fortune-thailand&utm_medium=embed', '_blank', 'noopener');
+      window.open('https://hospitality-generator.vercel.app/?checkout=' + encodeURIComponent(plan) + '&utm_source=fortune-thailand&utm_medium=embed', '_blank', 'noopener');
       return;
     }
-    try {
-      if (typeof Paddle !== 'undefined') initPaddle();
-      if (typeof Paddle === 'undefined' || !Paddle.Checkout) {
-        showPaddleFallback();
-        return;
-      }
-      Paddle.Checkout.open({
-        items: [{ priceId: priceId, quantity: 1 }],
-        settings: {
-          allowLogout: false,
-        }
-      });
-    } catch(e) {
-      showPaddleFallback();
-    }
+    window.location.href = link;
   }
 
-  function showPaddleFallback() {
-    const el = document.getElementById('paddleFallback');
+  function showPayFallback() {
+    const el = document.getElementById('payFallback');
     if (el) { el.style.display = 'block'; return; }
     const div = document.createElement('div');
-    div.id = 'paddleFallback';
+    div.id = 'payFallback';
     div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;';
     div.innerHTML = '<div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:40px;max-width:420px;text-align:center;font-family:sans-serif;">' +
       '<div style="font-size:2rem;margin-bottom:16px;">✦</div>' +
       '<h3 style="color:var(--text);font-size:1.3rem;margin-bottom:12px;">Upgrade to Pro</h3>' +
       '<p style="color:var(--muted);font-size:0.9rem;line-height:1.6;margin-bottom:24px;">Our payment system is currently being set up. To unlock unlimited generations, please contact us directly.</p>' +
       '<a href="https://fortune-thailand.com/contact-us/" target="_blank" rel="noopener" style="display:inline-block;background:#c9a96e;color:#0a0a0a;padding:12px 28px;border-radius:9px;text-decoration:none;font-weight:600;font-size:0.9rem;margin-bottom:16px;">Contact for Pro Access →</a>' +
-      '<br><button onclick="document.getElementById(\'paddleFallback\').remove()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.85rem;margin-top:8px;">Close</button>' +
+      '<br><button onclick="document.getElementById(\'payFallback\').remove()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.85rem;margin-top:8px;">Close</button>' +
       '</div>';
     document.body.appendChild(div);
   }
@@ -1073,10 +1056,10 @@ html.embed .legal-foot { display: none; }
     document.getElementById('paywall').style.display = 'none';
     updateUsageBar();
   }
-  window.hgOnPaid = async function (transactionId) {
+  window.hgOnPaid = async function (sessionId) {
     for (let i = 0; i < 6; i++) {
       try {
-        const j = await hgApi('verify', { transactionId: transactionId });
+        const j = await hgApi('verify', { sessionId: sessionId });
         unlock(j.plan, j.subscriptionId);
         return;
       } catch (e) {
@@ -2377,7 +2360,12 @@ RULES
   (function () {
     const q = new URLSearchParams(location.search);
     const ck = q.get('checkout');
-    if (ck && /^pri_[a-z0-9]+$/i.test(ck) && !window.HG_EMBED) setTimeout(() => openCheckout(ck), 900);
+    if (ck && /^(starter|pro|pri_[a-z0-9]+)$/i.test(ck) && !window.HG_EMBED) setTimeout(() => openCheckout(ck), 900);
+    const sid = q.get('session_id');
+    if (sid && /^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      window.hgOnPaid(sid);
+    }
     if (!window.HG_EMBED) return;
     const post = (m) => { try { window.parent.postMessage(m, '*'); } catch (e) {} };
     let lastH = 0;

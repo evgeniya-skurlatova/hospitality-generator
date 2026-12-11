@@ -29,7 +29,7 @@ Fill in a short form about your property and get, in about a minute:
 
 All paid plans include the brief, the HTML page, PDF export and all languages.
 
-Payments are processed by [Paddle.com](https://www.paddle.com), our Merchant of Record.
+Payments are processed by [Stripe](https://stripe.com).
 
 - [Terms of Service](https://fortune-thailand.com/ai-generator-terms/)
 - [Refund Policy](https://fortune-thailand.com/ai-generator-refund-policy/)
@@ -39,14 +39,14 @@ Payments are processed by [Paddle.com](https://www.paddle.com), our Merchant of 
 
 - Vanilla HTML / CSS / JavaScript
 - OpenAI API (GPT-4o mini), called from the browser with the user's own key
-- Paddle Billing for subscriptions
-- Vercel static hosting + serverless functions in `/api` that confirm payments with the Paddle API
+- Stripe Payment Links for subscriptions
+- Vercel static hosting + serverless functions in `/api` that confirm payments with the Stripe API
 
 ## Deployment
 
 Deployed on Vercel. The serverless functions need one environment variable:
 
-- `PADDLE_API_KEY`: a Paddle server-side API key with read access to transactions, subscriptions and customers (set in Vercel → Settings → Environment Variables, never in code)
+- `STRIPE_API_KEY`: a Stripe **restricted** key (read-only on Checkout Sessions, Subscriptions and Customers), set in Vercel → Settings → Environment Variables, never in code
 
 ## License
 
